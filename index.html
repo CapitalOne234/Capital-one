@@ -3,249 +3,220 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="Capital One Real Estate & FinServe - 72 hour title deed loans and 100% home construction financing in Kenya. Instant loans against title deeds.">
+  <meta name="theme-color" content="#0066d9">
   <title>Capital One | 72hr Title Deed Loans</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Preload critical resources -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Critical CSS inline -->
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    /* Critical above-fold styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --glass-bg: rgba(255, 255, 255, 0.15);
-      --glass-border: rgba(255, 255, 255, 0.25);
-      --glass-shadow: rgba(0, 60, 120, 0.15);
       --primary: #0066d9;
       --primary-dark: #004fa3;
-      --accent: #00d4ff;
-      --text-dark: #0a1929;
-      --text-light: #1e3a5f;
+      --glass-bg: rgba(255, 255, 255, 0.15);
+      --glass-border: rgba(255, 255, 255, 0.25);
     }
-
     body {
-      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
       font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
       min-height: 100vh;
-      padding: 2rem;
+      padding: 0.75rem;
       line-height: 1.6;
-      color: var(--text-dark);
+      color: #0a1929;
+    }
+    .brand-card {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(30px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .logo-icon {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, #003166, #0066d9);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 1.8rem;
+    }
+    .book-now {
+      display: block; width: 100%; max-width: 300px; margin: 1rem auto;
+      padding: 1rem; background: var(--primary); color: white;
+      text-align: center; border-radius: 50px; text-decoration: none;
+      font-weight: 700; font-size: 1.1rem;
+    }
+  </style>
+  
+  <!-- Async font loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  
+  <!-- Deferred icons -->
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+  
+  <!-- Full styles -->
+  <style>
+    html { scroll-behavior: smooth; }
+    
+    /* Liquid Glass Base */
+    .liquid-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 32px 0 rgba(0, 60, 120, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+      border-radius: 20px;
       position: relative;
-      overflow-x: hidden;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .liquid-glass:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0, 60, 120, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
     }
 
-    /* Animated background blobs */
-    body::before,
-    body::after {
-      content: '';
-      position: fixed;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.4;
-      z-index: -1;
-      animation: float 20s infinite ease-in-out;
+    /* Accessibility: Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
 
-    body::before {
-      background: radial-gradient(circle, #60a5fa 0%, transparent 70%);
-      top: -200px;
-      left: -200px;
+    /* Background blobs - desktop only */
+    @media (min-width: 768px) {
+      body::before, body::after {
+        content: '';
+        position: fixed;
+        width: 600px; height: 600px;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.4;
+        z-index: -1;
+        animation: float 20s infinite ease-in-out;
+      }
+      body::before {
+        background: radial-gradient(circle, #60a5fa 0%, transparent 70%);
+        top: -200px; left: -200px;
+      }
+      body::after {
+        background: radial-gradient(circle, #34d399 0%, transparent 70%);
+        bottom: -200px; right: -200px;
+        animation-delay: -10s;
+      }
     }
-
-    body::after {
-      background: radial-gradient(circle, #34d399 0%, transparent 70%);
-      bottom: -200px;
-      right: -200px;
-      animation-delay: -10s;
-    }
-
+    
     @keyframes float {
       0%, 100% { transform: translate(0, 0) scale(1); }
       33% { transform: translate(30px, -30px) scale(1.1); }
       66% { transform: translate(-20px, 20px) scale(0.9); }
     }
 
-    /* Liquid Glass Card Base */
-    .liquid-glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: 
-        0 8px 32px 0 var(--glass-shadow),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.4);
-      border-radius: 24px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .liquid-glass::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.4),
-        transparent
-      );
-      transition: left 0.7s;
-      pointer-events: none;
-    }
-
-    .liquid-glass:hover::before {
-      left: 100%;
-    }
-
-    /* Main Container */
-    .brand-card {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 3rem;
-      background: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(30px) saturate(200%);
-      border-radius: 32px;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      box-shadow: 
-        0 25px 50px -12px rgba(0, 60, 120, 0.25),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.6);
-    }
-
     /* Floating Action Buttons */
     .float-icons {
       position: fixed;
-      bottom: 30px;
-      right: 30px;
+      bottom: 20px;
+      right: 20px;
       display: flex;
-      flex-direction: column;
-      gap: 16px;
+      flex-direction: row;
+      gap: 12px;
       z-index: 100;
     }
 
     .float-icon {
-      width: 60px;
-      height: 60px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.8rem;
+      font-size: 1.6rem;
       color: white;
       text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
       position: relative;
-      overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     }
 
-    .float-icon.phone {
-      background: linear-gradient(135deg, #0066d9, #004fa3);
-    }
-
-    .float-icon.whatsapp {
-      background: linear-gradient(135deg, #25d366, #128c7e);
-    }
-
-    .float-icon::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .float-icon:hover {
-      transform: translateY(-5px) scale(1.05);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-    }
-
-    .float-icon:hover::before {
-      opacity: 1;
+    .float-icon.phone { background: linear-gradient(135deg, #0066d9, #004fa3); }
+    .float-icon.whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+    
+    .float-icon:hover, .float-icon:focus {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+      outline: 2px solid white;
+      outline-offset: 2px;
     }
 
     .float-hint {
       position: fixed;
-      bottom: 165px;
-      right: 30px;
-      background: rgba(11, 43, 68, 0.9);
+      bottom: 85px;
+      right: 20px;
+      background: rgba(11, 43, 68, 0.95);
       backdrop-filter: blur(10px);
       color: white;
-      padding: 0.6rem 1.2rem;
+      padding: 0.5rem 1rem;
       border-radius: 50px;
-      font-size: 0.85rem;
+      font-size: 0.75rem;
       font-weight: 600;
       box-shadow: 0 8px 20px rgba(0,0,0,0.2);
       z-index: 99;
       border: 1px solid rgba(255,255,255,0.2);
       animation: pulse 2s infinite;
+      white-space: nowrap;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.8; }
+      50% { opacity: 0.7; }
     }
 
-    /* Header Section */
+    /* Header */
     .company-header {
       text-align: center;
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
 
     .logo-area {
       display: inline-flex;
       align-items: center;
-      gap: 1.5rem;
-      padding: 1.5rem 2.5rem;
+      gap: 1rem;
+      padding: 1.2rem 1.8rem;
       background: rgba(255, 255, 255, 0.3);
       backdrop-filter: blur(20px);
-      border-radius: 24px;
+      border-radius: 20px;
       border: 1px solid rgba(255, 255, 255, 0.5);
-      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .logo-icon {
-      width: 80px;
-      height: 80px;
+      width: 60px;
+      height: 60px;
       background: linear-gradient(135deg, #003166, #0066d9);
-      border-radius: 20px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.5rem;
+      font-size: 1.8rem;
       color: white;
-      box-shadow: 0 10px 30px rgba(0, 102, 217, 0.3);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .logo-icon::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
-      transform: rotate(45deg);
-      animation: shimmer 3s infinite;
-    }
-
-    @keyframes shimmer {
-      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+      box-shadow: 0 8px 20px rgba(0, 102, 217, 0.3);
+      flex-shrink: 0;
     }
 
     .logo-text h1 {
-      font-size: 2.8rem;
+      font-size: 2rem;
       font-weight: 800;
       color: #003166;
       letter-spacing: -0.02em;
@@ -253,102 +224,97 @@
     }
 
     .logo-text .sub {
-      font-size: 1.1rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: #0066d9;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
     }
 
     /* Promo Block */
     .promo-block {
       text-align: center;
-      margin: 2.5rem 0;
-      padding: 2rem;
-      background: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(15px);
-      border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      margin: 1.5rem 0;
+      padding: 1.5rem 1rem;
     }
 
     .promo-line {
-      font-size: 2.2rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: #002b54;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 0.5rem;
+      text-align: center;
+      gap: 0.5rem;
+      line-height: 1.3;
     }
 
     .promo-line.instant {
-      font-size: 1.8rem;
+      font-size: 1.2rem;
       color: #1f5a8e;
       font-weight: 700;
+      margin-top: 0.5rem;
     }
 
     .badge-72h {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: linear-gradient(135deg, #0066d9, #0052b3);
       color: white;
-      padding: 0.6rem 1.4rem;
+      padding: 0.5rem 1.2rem;
       border-radius: 50px;
-      font-size: 1.1rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(0, 102, 217, 0.4);
+      box-shadow: 0 6px 15px rgba(0, 102, 217, 0.4);
       border: 1px solid rgba(255,255,255,0.3);
-      animation: glow 2s ease-in-out infinite alternate;
-    }
-
-    @keyframes glow {
-      from { box-shadow: 0 8px 20px rgba(0, 102, 217, 0.4); }
-      to { box-shadow: 0 8px 30px rgba(0, 102, 217, 0.6), 0 0 20px rgba(0, 212, 255, 0.3); }
     }
 
     /* Contact Row */
     .contact-row {
       display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      margin: 2rem 0;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
     }
 
     .contact-item {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      padding: 1rem 2rem;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.5rem;
       background: rgba(255, 255, 255, 0.4);
       backdrop-filter: blur(10px);
       border-radius: 50px;
       border: 1px solid rgba(255, 255, 255, 0.6);
       text-decoration: none;
       color: inherit;
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     }
 
-    .contact-item:hover {
-      transform: translateY(-3px);
+    .contact-item:hover, .contact-item:focus {
+      transform: translateY(-2px);
       background: rgba(255, 255, 255, 0.6);
       box-shadow: 0 8px 25px rgba(0, 102, 217, 0.2);
+      outline: none;
+      border-color: #0066d9;
     }
 
     .contact-icon {
-      width: 48px;
-      height: 48px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
+      font-size: 1.2rem;
       color: white;
       background: linear-gradient(135deg, #0066d9, #004fa3);
+      flex-shrink: 0;
     }
 
     .contact-icon.whatsapp-icon {
@@ -356,343 +322,287 @@
     }
 
     .contact-number {
-      font-size: 1.4rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: #11212e;
     }
 
     /* CTA Button */
-    .book-section {
-      margin: 2.5rem 0;
-      text-align: center;
-    }
+    .book-section { margin: 1.5rem 0; }
 
     .book-now {
-      display: inline-block;
-      padding: 1.2rem 4rem;
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
       background: linear-gradient(135deg, #0066d9, #004fa3);
       color: white;
-      font-size: 1.4rem;
+      font-size: 1.1rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       border-radius: 50px;
       text-decoration: none;
       border: 2px solid rgba(255,255,255,0.3);
-      box-shadow: 
-        0 10px 30px rgba(0, 102, 217, 0.4),
-        inset 0 1px 0 rgba(255,255,255,0.3);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 30px rgba(0, 102, 217, 0.4);
+      transition: all 0.3s ease;
+      text-align: center;
       position: relative;
       overflow: hidden;
     }
 
-    .book-now::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-      transition: left 0.6s;
-    }
-
-    .book-now:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 
-        0 15px 40px rgba(0, 102, 217, 0.5),
-        inset 0 1px 0 rgba(255,255,255,0.4);
-    }
-
-    .book-now:hover::before {
-      left: 100%;
+    .book-now:hover, .book-now:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(0, 102, 217, 0.5);
+      outline: none;
+      border-color: white;
     }
 
     /* Website Link */
     .website-link {
       text-align: center;
-      margin: 2rem 0;
-      padding: 1.5rem;
-      background: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(10px);
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      margin: 1.5rem 0;
+      padding: 1.2rem;
     }
 
     .website-link a {
       color: #0066d9;
-      font-size: 1.3rem;
+      font-size: 1rem;
       font-weight: 600;
       text-decoration: none;
       border-bottom: 2px solid transparent;
-      transition: all 0.3s;
+      transition: border-color 0.3s;
+      word-break: break-all;
     }
 
-    .website-link a:hover {
+    .website-link a:hover, .website-link a:focus {
       border-bottom-color: #0066d9;
+      outline: none;
     }
 
-    /* Features Grid - Liquid Glass Cards */
+    /* Features Grid */
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      margin: 3rem 0;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
     }
 
     .feature-card {
-      padding: 2rem;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .feature-card:hover {
-      transform: translateY(-8px) scale(1.02);
-      background: rgba(255, 255, 255, 0.25);
-      box-shadow: 
-        0 20px 40px rgba(0, 60, 120, 0.15),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+      padding: 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      text-align: left;
     }
 
     .feature-icon {
-      width: 70px;
-      height: 70px;
-      border-radius: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
       background: linear-gradient(135deg, rgba(0, 102, 217, 0.1), rgba(0, 212, 255, 0.1));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
+      font-size: 1.4rem;
       color: #0066d9;
-      margin-bottom: 1.5rem;
       border: 1px solid rgba(255, 255, 255, 0.5);
-      backdrop-filter: blur(10px);
+      flex-shrink: 0;
     }
 
     .feature-title {
-      font-size: 1.3rem;
+      font-size: 1rem;
       font-weight: 700;
       text-transform: uppercase;
       color: #003166;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.25rem;
       letter-spacing: 0.5px;
     }
 
     .feature-desc {
-      font-size: 1rem;
+      font-size: 0.9rem;
       color: #2a4055;
-      line-height: 1.6;
+      line-height: 1.5;
     }
 
-    /* Calculator Section */
+    /* Calculator */
     .calculator-section {
-      padding: 2.5rem;
-      margin: 3rem 0;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
     }
 
     .section-label {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.9rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       color: #0066d9;
       font-weight: 600;
       margin-bottom: 0.5rem;
     }
 
     .calc-title {
-      font-size: 1.8rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: #003153;
-      margin-bottom: 2rem;
+      margin-bottom: 1.25rem;
     }
 
     .calc-row {
       display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
     }
 
     .calc-label {
-      min-width: 150px;
       font-weight: 600;
       color: #11212e;
-      font-size: 1.1rem;
+      font-size: 0.9rem;
     }
 
     .calc-input {
-      flex: 1;
-      min-width: 200px;
-      padding: 1rem 1.5rem;
+      width: 100%;
+      padding: 0.75rem 1rem;
       border: 2px solid rgba(255, 255, 255, 0.6);
-      border-radius: 12px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.5);
-      backdrop-filter: blur(10px);
-      font-size: 1.1rem;
+      font-size: 1rem;
       color: #11212e;
-      transition: all 0.3s;
+      transition: all 0.2s ease;
+      -webkit-appearance: none;
     }
 
     .calc-input:focus {
       outline: none;
       border-color: #0066d9;
-      background: rgba(255, 255, 255, 0.8);
-      box-shadow: 0 0 0 4px rgba(0, 102, 217, 0.1);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 3px rgba(0, 102, 217, 0.1);
     }
 
     .btn-mini {
-      padding: 1rem 2.5rem;
+      width: 100%;
+      padding: 0.875rem;
       background: linear-gradient(135deg, #0066d9, #004fa3);
       color: white;
       border: none;
-      border-radius: 12px;
-      font-size: 1.1rem;
+      border-radius: 10px;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.3s;
-      box-shadow: 0 8px 20px rgba(0, 102, 217, 0.3);
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 15px rgba(0, 102, 217, 0.3);
       border: 1px solid rgba(255,255,255,0.3);
+      margin-top: 0.5rem;
     }
 
-    .btn-mini:hover {
+    .btn-mini:hover, .btn-mini:focus {
       transform: translateY(-2px);
-      box-shadow: 0 12px 25px rgba(0, 102, 217, 0.4);
+      box-shadow: 0 10px 20px rgba(0, 102, 217, 0.4);
+      outline: none;
     }
 
     .calc-result {
-      margin-top: 2rem;
-      padding: 1.5rem 2rem;
+      margin-top: 1.25rem;
+      padding: 1rem;
       background: rgba(255, 255, 255, 0.4);
-      backdrop-filter: blur(15px);
-      border-radius: 16px;
+      border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.6);
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+      text-align: center;
+      gap: 0.25rem;
     }
 
     .result-text {
-      font-size: 2rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: #003166;
     }
 
     .result-note {
       color: #4a6b8a;
-      font-size: 1rem;
+      font-size: 0.85rem;
     }
 
-    /* Steps Container */
+    /* Steps */
     .steps-container {
-      display: flex;
-      gap: 1.5rem;
-      margin: 2rem 0;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin: 1.25rem 0;
     }
 
     .step-item {
-      flex: 1;
-      min-width: 200px;
-      padding: 2rem 1.5rem;
+      padding: 1.25rem 0.75rem;
       text-align: center;
-      transition: all 0.3s;
-    }
-
-    .step-item:hover {
-      transform: translateY(-5px);
-      background: rgba(255, 255, 255, 0.3);
     }
 
     .step-number {
-      width: 60px;
-      height: 60px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: linear-gradient(135deg, #0066d9, #004fa3);
       color: white;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.1rem;
       font-weight: 800;
-      margin: 0 auto 1rem;
-      border: 3px solid rgba(255,255,255,0.5);
-      box-shadow: 0 8px 20px rgba(0, 102, 217, 0.3);
-      position: relative;
-    }
-
-    .step-number::after {
-      content: '';
-      position: absolute;
-      inset: -5px;
-      border-radius: 50%;
-      border: 2px solid rgba(0, 102, 217, 0.2);
-      animation: ripple 2s infinite;
-    }
-
-    @keyframes ripple {
-      0% { transform: scale(1); opacity: 1; }
-      100% { transform: scale(1.3); opacity: 0; }
+      margin: 0 auto 0.75rem;
+      border: 2px solid rgba(255,255,255,0.5);
+      box-shadow: 0 4px 12px rgba(0, 102, 217, 0.3);
     }
 
     .step-title {
-      font-size: 1.2rem;
+      font-size: 0.9rem;
       font-weight: 700;
       text-transform: uppercase;
       color: #003166;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.25rem;
     }
 
     .step-desc {
       color: #4a6b8a;
-      font-size: 0.95rem;
+      font-size: 0.8rem;
+      line-height: 1.4;
     }
 
-    /* Testimonials - Enhanced Liquid Glass */
+    /* Testimonials */
     .testimonials {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-      margin: 2rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.25rem 0;
     }
 
     .testimonial-card {
-      padding: 2rem;
+      padding: 1.25rem;
       background: rgba(255, 255, 255, 0.2);
       position: relative;
-      transition: all 0.4s ease;
     }
 
     .testimonial-card::before {
       content: '"';
       position: absolute;
-      top: 20px;
-      right: 30px;
-      font-size: 4rem;
+      top: 10px;
+      right: 20px;
+      font-size: 2.5rem;
       color: rgba(0, 102, 217, 0.1);
       font-family: Georgia, serif;
       line-height: 1;
     }
 
-    .testimonial-card:hover {
-      transform: translateY(-8px) rotate(1deg);
-      background: rgba(255, 255, 255, 0.35);
-      box-shadow: 
-        0 25px 50px rgba(0, 60, 120, 0.2),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.8);
-    }
-
     .testimonial-text {
-      font-size: 1.1rem;
-      line-height: 1.7;
+      font-size: 0.95rem;
+      line-height: 1.6;
       color: #1d364b;
       font-style: italic;
-      margin-bottom: 1.5rem;
+      margin-bottom: 0.75rem;
       position: relative;
       z-index: 1;
     }
@@ -700,323 +610,434 @@
     .testimonial-author {
       font-weight: 700;
       color: #003166;
-      font-size: 1.1rem;
+      font-size: 0.95rem;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 0.5rem;
     }
 
     .author-location {
       color: #0066d9;
-      font-size: 0.9rem;
+      font-size: 0.8rem;
       font-weight: 600;
       background: rgba(0, 102, 217, 0.1);
-      padding: 0.2rem 0.8rem;
+      padding: 0.2rem 0.6rem;
       border-radius: 20px;
-      margin-left: auto;
     }
 
     /* Divider */
     .feature-divider {
       border: none;
-      height: 2px;
+      height: 1px;
       background: linear-gradient(90deg, transparent, rgba(0, 102, 217, 0.3), transparent);
-      margin: 3rem 0;
+      margin: 1.5rem 0;
     }
 
     /* Footer */
     .footer-info {
-      margin-top: 3rem;
-      padding: 1.5rem 2rem;
+      margin-top: 1.5rem;
+      padding: 1rem;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+      text-align: center;
+      gap: 0.75rem;
     }
 
     .office-location {
       display: flex;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.5rem;
       font-weight: 600;
       color: #003f7f;
-    }
-
-    .office-location i {
-      color: #0066d9;
-      font-size: 1.3rem;
+      font-size: 0.9rem;
     }
 
     .terms-link {
       display: flex;
-      gap: 1.5rem;
+      gap: 0.75rem;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .terms-link a {
       color: #0066d9;
       text-decoration: none;
       font-weight: 600;
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      transition: all 0.3s;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+      font-size: 0.9rem;
     }
 
-    .terms-link a:hover {
+    .terms-link a:hover, .terms-link a:focus {
       background: rgba(0, 102, 217, 0.1);
+      outline: none;
     }
 
-    .terms-link span {
-      color: #8ba3be;
-    }
+    .terms-link span { color: #8ba3be; }
 
     .bottom-note {
       text-align: center;
-      margin-top: 2rem;
-      padding: 1.5rem;
-      font-size: 0.95rem;
+      margin-top: 1rem;
+      padding: 1rem;
+      font-size: 0.85rem;
       color: #4a6b8a;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.4);
     }
 
-    .bottom-note strong {
-      color: #0066d9;
+    .bottom-note strong { color: #0066d9; }
+
+    /* Tablet */
+    @media (min-width: 640px) {
+      body { padding: 2rem; }
+      .brand-card { padding: 2.5rem; border-radius: 32px; }
+      .logo-icon { width: 80px; height: 80px; font-size: 2.5rem; }
+      .logo-text h1 { font-size: 2.5rem; }
+      .promo-line { font-size: 2rem; flex-direction: row; }
+      .promo-line.instant { font-size: 1.5rem; }
+      .contact-row { flex-direction: row; justify-content: center; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-card { flex-direction: column; text-align: center; }
+      .feature-icon { width: 60px; height: 60px; font-size: 1.8rem; margin: 0 auto; }
+      .calc-row { flex-direction: row; align-items: center; }
+      .calc-label { min-width: 140px; }
+      .btn-mini { width: auto; padding: 0.875rem 2rem; }
+      .calc-result { flex-direction: row; justify-content: space-between; }
+      .steps-container { display: flex; flex-wrap: wrap; }
+      .step-item { flex: 1; min-width: 140px; }
+      .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      .footer-info { flex-direction: row; justify-content: space-between; }
+      .float-icons { flex-direction: column; bottom: 30px; right: 30px; }
     }
 
-    /* Responsive */
-    @media (max-width: 768px) {
-      body { padding: 1rem; }
-      .brand-card { padding: 1.5rem; border-radius: 24px; }
-      .logo-text h1 { font-size: 2rem; }
-      .promo-line { font-size: 1.6rem; }
-      .promo-line.instant { font-size: 1.4rem; }
-      .contact-number { font-size: 1.2rem; }
-      .book-now { font-size: 1.2rem; padding: 1rem 3rem; }
-      .step-item { min-width: 100%; }
-      .calc-row { flex-direction: column; align-items: stretch; }
-      .calc-label { min-width: auto; }
+    /* Desktop */
+    @media (min-width: 1024px) {
+      .features-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* High contrast mode support */
+    @media (prefers-contrast: high) {
+      .liquid-glass {
+        background: white;
+        border: 2px solid black;
+      }
+      .book-now, .btn-mini {
+        border: 2px solid black;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      .float-icons, .float-hint { display: none; }
+      body { background: white; }
+      .liquid-glass { box-shadow: none; border: 1px solid #ccc; }
     }
   </style>
 </head>
 <body>
-  <div class="float-icons">
-    <a href="tel:+254101797321" class="float-icon phone" aria-label="Call us"><i class="fas fa-phone-alt"></i></a>
-    <a href="https://wa.me/254101797321" target="_blank" class="float-icon whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-  </div>
-  <div class="float-hint"><i class="fas fa-bolt" style="color: #ffe066;"></i> 24/7 support</div>
-
-  <div class="brand-card liquid-glass">
-    <div class="company-header">
-      <div class="logo-area liquid-glass">
-        <div class="logo-icon">
-          <i class="fas fa-building"></i>
-        </div>
-        <div class="logo-text">
-          <h1>Capital One</h1>
-          <div class="sub">Real Estate & FinServe</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="promo-block liquid-glass">
-      <div class="promo-line">
-        100% HOME CONSTRUCTION
-        <span class="badge-72h"><i class="far fa-clock"></i> 72hr loan</span>
-      </div>
-      <div class="promo-line instant">INSTANT LOANS ON TITLE DEEDS</div>
-    </div>
-
-    <div class="contact-row">
-      <a href="tel:+254101797321" class="contact-item liquid-glass">
-        <span class="contact-icon"><i class="fas fa-phone-alt"></i></span>
-        <span class="contact-number">+254 101797321</span>
+  <!-- Skip to content for accessibility -->
+  <a href="#main-content" style="position: absolute; left: -9999px; z-index: 999;" class="skip-link">Skip to main content</a>
+  
+  <main id="main-content">
+    <div class="float-icons" role="complementary" aria-label="Quick contact">
+      <a href="tel:+254101797321" class="float-icon phone" aria-label="Call us now">
+        <i class="fas fa-phone-alt" aria-hidden="true"></i>
       </a>
-      <a href="https://wa.me/254101797321" target="_blank" class="contact-item liquid-glass">
-        <span class="contact-icon whatsapp-icon"><i class="fab fa-whatsapp"></i></span>
-        <span class="contact-number">WhatsApp</span>
+      <a href="https://wa.me/254101797321" class="float-icon whatsapp" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
       </a>
     </div>
-
-    <div class="book-section">
-      <a href="#" class="book-now">BOOK NOW</a>
+    <div class="float-hint" aria-hidden="true">
+      <i class="fas fa-bolt" style="color: #ffe066;"></i> 24/7 support
     </div>
 
-    <div class="website-link liquid-glass">
-      <a href="#">www.reallygreatsite.com</a>
-    </div>
-
-    <div class="features-grid">
-      <div class="feature-card liquid-glass">
-        <div class="feature-icon"><i class="fas fa-home"></i></div>
-        <div class="feature-title">100% construction</div>
-        <div class="feature-desc">Full funding from foundation to finish. No margin.</div>
-      </div>
-      <div class="feature-card liquid-glass">
-        <div class="feature-icon"><i class="fas fa-file-contract"></i></div>
-        <div class="feature-title">title deed loans</div>
-        <div class="feature-desc">Instant cash against title deed, up to 80% value.</div>
-      </div>
-      <div class="feature-card liquid-glass">
-        <div class="feature-icon"><i class="fas fa-gauge-high"></i></div>
-        <div class="feature-title">72hr approval</div>
-        <div class="feature-desc">From docs to disbursement in 3 days – guaranteed.</div>
-      </div>
-      <div class="feature-card liquid-glass">
-        <div class="feature-icon"><i class="fas fa-hand-hold-dollar"></i></div>
-        <div class="feature-title">flexible tenure</div>
-        <div class="feature-desc">6–72 months, prepay without penalty.</div>
-      </div>
-    </div>
-
-    <div class="calculator-section liquid-glass">
-      <div class="section-label"><i class="fas fa-calculator"></i> instant estimator</div>
-      <div class="calc-title">🔹 how much can you borrow?</div>
-      <div class="calc-row">
-        <span class="calc-label">Loan (KES)</span>
-        <input type="number" id="loanAmount" class="calc-input" placeholder="e.g. 1,800,000" value="2000000">
-      </div>
-      <div class="calc-row">
-        <span class="calc-label">Interest rate (%)</span>
-        <input type="number" id="interestRate" class="calc-input" placeholder="e.g. 13.0" value="13.0" step="0.1">
-      </div>
-      <div class="calc-row">
-        <span class="calc-label">Tenure (months)</span>
-        <input type="number" id="loanTenure" class="calc-input" placeholder="e.g. 48" value="48">
-      </div>
-      <button class="btn-mini" id="calcBtn"><i class="fas fa-arrow-right"></i> CALCULATE</button>
-
-      <div class="calc-result" id="calcResultBox">
-        <span class="result-text" id="monthlyPayment">KES 53,680</span>
-        <span class="result-note">estimated monthly installment</span>
-      </div>
-      <div style="font-size:0.9rem; color:#2f648b; margin-top: 1rem; text-align: center;">
-        ⚡ 72hr loan processing – T&amp;C apply
-      </div>
-    </div>
-
-    <hr class="feature-divider">
-    
-    <div style="margin: 0 0 1rem 0;">
-      <span class="section-label"><i class="fas fa-road"></i> from application to money</span>
-    </div>
-    
-    <div class="steps-container">
-      <div class="step-item liquid-glass">
-        <div class="step-number">1</div>
-        <div class="step-title">apply</div>
-        <div class="step-desc">Online form, 3 min</div>
-      </div>
-      <div class="step-item liquid-glass">
-        <div class="step-number">2</div>
-        <div class="step-title">verify</div>
-        <div class="step-desc">Title deed check</div>
-      </div>
-      <div class="step-item liquid-glass">
-        <div class="step-number">3</div>
-        <div class="step-title">approval</div>
-        <div class="step-desc">Within 24 hours</div>
-      </div>
-      <div class="step-item liquid-glass">
-        <div class="step-number">4</div>
-        <div class="step-title">funds</div>
-        <div class="step-desc">In 72hrs total</div>
-      </div>
-    </div>
-
-    <hr class="feature-divider">
-    
-    <div style="margin: 0 0 1.5rem 0;">
-      <span class="section-label"><i class="fas fa-star"></i> client stories</span>
-    </div>
-    
-    <div class="testimonials">
-      <div class="testimonial-card liquid-glass">
-        <div class="testimonial-text">"Applied Monday, got money Wednesday. Built my house in Nakuru."</div>
-        <div class="testimonial-author">
-          — Peter N.
-          <span class="author-location">Nakuru</span>
+    <article class="brand-card liquid-glass">
+      <header class="company-header">
+        <div class="logo-area liquid-glass">
+          <div class="logo-icon" aria-hidden="true">
+            <i class="fas fa-building"></i>
+          </div>
+          <div class="logo-text">
+            <h1>Capital One</h1>
+            <p class="sub">Real Estate & FinServe</p>
+          </div>
         </div>
-      </div>
-      <div class="testimonial-card liquid-glass">
-        <div class="testimonial-text">"Used title deed, loan 2.4M. The 72hr promise is real."</div>
-        <div class="testimonial-author">
-          — Esther M.
-          <span class="author-location">Thika</span>
-        </div>
-      </div>
-      <div class="testimonial-card liquid-glass">
-        <div class="testimonial-text">"Their online calculator helped me plan. I recommend 100%."</div>
-        <div class="testimonial-author">
-          — David O.
-          <span class="author-location">Kisumu</span>
-        </div>
-      </div>
-    </div>
+      </header>
 
-    <div class="footer-info liquid-glass">
-      <div class="office-location">
-        <i class="fas fa-map-pin"></i>
-        <span>Our office: GTC, 14th Floor</span>
+      <section class="promo-block liquid-glass" aria-label="Promotional offer">
+        <h2 class="promo-line">
+          100% HOME CONSTRUCTION
+          <span class="badge-72h"><i class="far fa-clock" aria-hidden="true"></i> 72hr loan</span>
+        </h2>
+        <p class="promo-line instant">INSTANT LOANS ON TITLE DEEDS</p>
+      </section>
+
+      <section class="contact-row" aria-label="Contact information">
+        <a href="tel:+254101797321" class="contact-item liquid-glass">
+          <span class="contact-icon" aria-hidden="true"><i class="fas fa-phone-alt"></i></span>
+          <span class="contact-number">+254 101797321</span>
+        </a>
+        <a href="https://wa.me/254101797321" class="contact-item liquid-glass" target="_blank" rel="noopener noreferrer">
+          <span class="contact-icon whatsapp-icon" aria-hidden="true"><i class="fab fa-whatsapp"></i></span>
+          <span class="contact-number">WhatsApp</span>
+        </a>
+      </section>
+
+      <section class="book-section">
+        <a href="#contact-form" class="book-now" role="button">Book Now</a>
+      </section>
+
+      <section class="website-link liquid-glass">
+        <a href="https://www.reallygreatsite.com" rel="noopener noreferrer">www.reallygreatsite.com</a>
+      </section>
+
+      <section class="features-grid" aria-label="Our services">
+        <article class="feature-card liquid-glass">
+          <div class="feature-icon" aria-hidden="true"><i class="fas fa-home"></i></div>
+          <div>
+            <h3 class="feature-title">100% Construction</h3>
+            <p class="feature-desc">Full funding from foundation to finish. No margin.</p>
+          </div>
+        </article>
+        <article class="feature-card liquid-glass">
+          <div class="feature-icon" aria-hidden="true"><i class="fas fa-file-contract"></i></div>
+          <div>
+            <h3 class="feature-title">Title Deed Loans</h3>
+            <p class="feature-desc">Instant cash against title deed, up to 80% value.</p>
+          </div>
+        </article>
+        <article class="feature-card liquid-glass">
+          <div class="feature-icon" aria-hidden="true"><i class="fas fa-gauge-high"></i></div>
+          <div>
+            <h3 class="feature-title">72hr Approval</h3>
+            <p class="feature-desc">From docs to disbursement in 3 days – guaranteed.</p>
+          </div>
+        </article>
+        <article class="feature-card liquid-glass">
+          <div class="feature-icon" aria-hidden="true"><i class="fas fa-hand-holding-dollar"></i></div>
+          <div>
+            <h3 class="feature-title">Flexible Tenure</h3>
+            <p class="feature-desc">6–72 months, prepay without penalty.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="calculator-section liquid-glass" aria-label="Loan calculator">
+        <h2 class="section-label"><i class="fas fa-calculator" aria-hidden="true"></i> Instant Estimator</h2>
+        <p class="calc-title">How much can you borrow?</p>
+        
+        <form id="loanCalculator" onsubmit="event.preventDefault();">
+          <div class="calc-row">
+            <label for="loanAmount" class="calc-label">Loan (KES)</label>
+            <input type="number" id="loanAmount" class="calc-input" placeholder="e.g. 2000000" value="2000000" min="0" step="1000" inputmode="numeric">
+          </div>
+          <div class="calc-row">
+            <label for="interestRate" class="calc-label">Interest rate (%)</label>
+            <input type="number" id="interestRate" class="calc-input" placeholder="e.g. 13.0" value="13.0" step="0.1" min="0" max="100" inputmode="decimal">
+          </div>
+          <div class="calc-row">
+            <label for="loanTenure" class="calc-label">Tenure (months)</label>
+            <input type="number" id="loanTenure" class="calc-input" placeholder="e.g. 48" value="48" min="1" max="360" inputmode="numeric">
+          </div>
+          <button type="submit" class="btn-mini" id="calcBtn">
+            <i class="fas fa-arrow-right" aria-hidden="true"></i> Calculate
+          </button>
+        </form>
+
+        <output class="calc-result" id="calcResultBox" aria-live="polite">
+          <span class="result-text" id="monthlyPayment">KES 53,680</span>
+          <span class="result-note">Estimated monthly installment</span>
+        </output>
+        <p style="font-size:0.8rem; color:#2f648b; margin-top: 0.75rem; text-align: center;">
+          <i class="fas fa-bolt" aria-hidden="true" style="color: #0066d9;"></i> 72hr loan processing – T&amp;C apply
+        </p>
+      </section>
+
+      <hr class="feature-divider">
+      
+      <section aria-label="Application process">
+        <h2 class="section-label"><i class="fas fa-road" aria-hidden="true"></i> From Application to Money</h2>
+        <div class="steps-container">
+          <article class="step-item liquid-glass">
+            <div class="step-number" aria-hidden="true">1</div>
+            <h3 class="step-title">Apply</h3>
+            <p class="step-desc">Online form, 3 min</p>
+          </article>
+          <article class="step-item liquid-glass">
+            <div class="step-number" aria-hidden="true">2</div>
+            <h3 class="step-title">Verify</h3>
+            <p class="step-desc">Title deed check</p>
+          </article>
+          <article class="step-item liquid-glass">
+            <div class="step-number" aria-hidden="true">3</div>
+            <h3 class="step-title">Approval</h3>
+            <p class="step-desc">Within 24 hours</p>
+          </article>
+          <article class="step-item liquid-glass">
+            <div class="step-number" aria-hidden="true">4</div>
+            <h3 class="step-title">Funds</h3>
+            <p class="step-desc">In 72hrs total</p>
+          </article>
+        </div>
+      </section>
+
+      <hr class="feature-divider">
+      
+      <section aria-label="Client testimonials">
+        <h2 class="section-label"><i class="fas fa-star" aria-hidden="true"></i> Client Stories</h2>
+        <div class="testimonials">
+          <blockquote class="testimonial-card liquid-glass">
+            <p class="testimonial-text">"Applied Monday, got money Wednesday. Built my house in Nakuru."</p>
+            <footer class="testimonial-author">
+              <cite>— Peter N.</cite>
+              <span class="author-location">Nakuru</span>
+            </footer>
+          </blockquote>
+          <blockquote class="testimonial-card liquid-glass">
+            <p class="testimonial-text">"Used title deed, loan 2.4M. The 72hr promise is real."</p>
+            <footer class="testimonial-author">
+              <cite>— Esther M.</cite>
+              <span class="author-location">Thika</span>
+            </footer>
+          </blockquote>
+          <blockquote class="testimonial-card liquid-glass">
+            <p class="testimonial-text">"Their online calculator helped me plan. I recommend 100%."</p>
+            <footer class="testimonial-author">
+              <cite>— David O.</cite>
+              <span class="author-location">Kisumu</span>
+            </footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <footer class="footer-info liquid-glass">
+        <address class="office-location" style="font-style: normal;">
+          <i class="fas fa-map-pin" aria-hidden="true"></i>
+          <span>Our office: GTC, 14th Floor</span>
+        </address>
+        <nav class="terms-link" aria-label="Legal links">
+          <a href="#" id="termsLink">Terms & Conditions</a>
+          <span aria-hidden="true">|</span>
+          <a href="#" id="privacyLink">Privacy Policy</a>
+        </nav>
+      </footer>
+      
+      <div class="bottom-note liquid-glass">
+        <i class="far fa-clock" aria-hidden="true" style="color:#0066d9;"></i> 
+        <strong>We only need 24hrs to process your loan</strong>
       </div>
-      <div class="terms-link">
-        <a href="#" id="termsLink">Terms & Conditions</a>
-        <span>|</span>
-        <a href="#" id="privacyLink">Privacy</a>
-      </div>
-    </div>
-    
-    <div class="bottom-note liquid-glass">
-      <i class="far fa-clock" style="color:#0066d9;"></i> 
-      <strong>We only take 72 hours to process your loan</strong>
-    </div>
-  </div>
+    </article>
+  </main>
 
   <script>
+    // Loan calculator with error handling
     (function() {
-      function updateMonthly() {
-        const amount = parseFloat(document.getElementById('loanAmount').value) || 0;
-        const rate = parseFloat(document.getElementById('interestRate').value) || 0;
-        const months = parseFloat(document.getElementById('loanTenure').value) || 1;
-        
-        if (amount <= 0 || months <= 0) {
-          document.getElementById('monthlyPayment').innerText = 'KES 0';
-          return;
-        }
-        
-        const monthlyRate = rate / 100 / 12;
-        if (monthlyRate === 0) {
-          const simple = amount / months;
-          document.getElementById('monthlyPayment').innerText = 'KES ' + Math.round(simple).toLocaleString('en-KE');
-          return;
-        }
-        
-        const x = Math.pow(1 + monthlyRate, months);
-        const monthly = (amount * x * monthlyRate) / (x - 1);
-        const formatted = 'KES ' + Math.round(monthly).toLocaleString('en-KE');
-        document.getElementById('monthlyPayment').innerText = formatted;
+      const loanAmount = document.getElementById('loanAmount');
+      const interestRate = document.getElementById('interestRate');
+      const loanTenure = document.getElementById('loanTenure');
+      const monthlyPayment = document.getElementById('monthlyPayment');
+      const form = document.getElementById('loanCalculator');
+
+      function formatCurrency(amount) {
+        return 'KES ' + Math.round(amount).toLocaleString('en-KE');
       }
 
-      document.getElementById('calcBtn').addEventListener('click', updateMonthly);
-      window.addEventListener('load', updateMonthly);
-      
-      // Auto-calculate on input change
-      document.querySelectorAll('.calc-input').forEach(input => {
-        input.addEventListener('input', updateMonthly);
+      function calculateMonthly() {
+        const principal = parseFloat(loanAmount.value) || 0;
+        const rate = parseFloat(interestRate.value) || 0;
+        const months = parseInt(loanTenure.value) || 0;
+
+        if (principal <= 0 || months <= 0) {
+          monthlyPayment.textContent = 'KES 0';
+          return;
+        }
+
+        const monthlyRate = rate / 100 / 12;
+        
+        if (monthlyRate === 0) {
+          monthlyPayment.textContent = formatCurrency(principal / months);
+          return;
+        }
+
+        try {
+          const x = Math.pow(1 + monthlyRate, months);
+          const payment = (principal * x * monthlyRate) / (x - 1);
+          
+          if (!isFinite(payment) || isNaN(payment)) {
+            monthlyPayment.textContent = 'Error';
+            return;
+          }
+          
+          monthlyPayment.textContent = formatCurrency(payment);
+        } catch (e) {
+          monthlyPayment.textContent = 'Error';
+        }
+      }
+
+      // Calculate on input change with debounce
+      let timeout;
+      [loanAmount, interestRate, loanTenure].forEach(input => {
+        input.addEventListener('input', () => {
+          clearTimeout(timeout);
+          timeout = setTimeout(calculateMonthly, 100);
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        calculateMonthly();
+      });
+
+      // Initial calculation
+      window.addEventListener('load', calculateMonthly);
+
+      // Modal handlers with accessibility
+      const termsLink = document.getElementById('termsLink');
+      const privacyLink = document.getElementById('privacyLink');
+
+      function showModal(title, content) {
+        const modal = document.createElement('dialog');
+        modal.innerHTML = `
+          <h2>${title}</h2>
+          <p>${content}</p>
+          <button onclick="this.closest('dialog').close()">Close</button>
+        `;
+        modal.style.cssText = 'padding: 2rem; border: none; border-radius: 16px; max-width: 90%; width: 400px;';
+        document.body.appendChild(modal);
+        modal.showModal();
+        modal.addEventListener('close', () => modal.remove());
+      }
+
+      termsLink?.addEventListener('click', (e) => {
+        e.preventDefault();
+        showModal('Terms & Conditions', 'Demo terms — Visit our GTC 14th floor office for complete documentation.');
+      });
+
+      privacyLink?.addEventListener('click', (e) => {
+        e.preventDefault();
+        showModal('Privacy Policy', 'We protect your personal data according to Kenyan data protection laws.');
       });
     })();
 
-    document.getElementById('termsLink')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      alert('Terms & Conditions (demo) — GTC 14th floor office');
-    });
-    
-    document.getElementById('privacyLink')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      alert('Privacy policy demo');
-    });
+    // Lazy load non-critical resources
+    if ('IntersectionObserver' in window) {
+      const lazyElements = document.querySelectorAll('.liquid-glass');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            observer.unobserve(entry.target);
+          }
+        });
+      });
+      lazyElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s';
+        observer.observe(el);
+      });
+    }
   </script>
 </body>
 </html>
