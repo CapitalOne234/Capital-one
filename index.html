@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Capital One | 72hr Title Deed Loans</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.15);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --glass-shadow: rgba(0, 60, 120, 0.15);
+      --primary: #0066d9;
+      --primary-dark: #004fa3;
+      --accent: #00d4ff;
+      --text-dark: #0a1929;
+      --text-light: #1e3a5f;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
+      font-family: 'Inter', system-ui, sans-serif;
+      min-height: 100vh;
+      padding: 2rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated background blobs */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      z-index: -1;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    body::before {
+      background: radial-gradient(circle, #60a5fa 0%, transparent 70%);
+      top: -200px;
+      left: -200px;
+    }
+
+    body::after {
+      background: radial-gradient(circle, #34d399 0%, transparent 70%);
+      bottom: -200px;
+      right: -200px;
+      animation-delay: -10s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+
+    /* Liquid Glass Card Base */
+    .liquid-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 
+        0 8px 32px 0 var(--glass-shadow),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .liquid-glass::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+      );
+      transition: left 0.7s;
+      pointer-events: none;
+    }
+
+    .liquid-glass:hover::before {
+      left: 100%;
+    }
+
+    /* Main Container */
+    .brand-card {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(30px) saturate(200%);
+      border-radius: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 60, 120, 0.25),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Floating Action Buttons */
+    .float-icons {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 100;
+    }
+
+    .float-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .float-icon.phone {
+      background: linear-gradient(135deg, #0066d9, #004fa3);
+    }
+
+    .float-icon.whatsapp {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+    }
+
+    .float-icon::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .float-icon:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .float-icon:hover::before {
+      opacity: 1;
+    }
+
+    .float-hint {
+      position: fixed;
+      bottom: 165px;
+      right: 30px;
+      background: rgba(11, 43, 68, 0.9);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      z-index: 99;
+      border: 1px solid rgba(255,255,255,0.2);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    /* Header Section */
+    .company-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .logo-area {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.5rem 2.5rem;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      margin-bottom: 1rem;
+    }
+
+    .logo-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #003166, #0066d9);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: white;
+      box-shadow: 0 10px 30px rgba(0, 102, 217, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-icon::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+      transform: rotate(45deg);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .logo-text h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #003166;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .logo-text .sub {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0066d9;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Promo Block */
+    .promo-block {
+      text-align: center;
+      margin: 2.5rem 0;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .promo-line {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #002b54;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .promo-line.instant {
+      font-size: 1.8rem;
+      color: #1f5a8e;
+      font-weight: 700;
+    }
+
+    .badge-72h {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #0066d9, #0052b3);
+      color: white;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 102, 217, 0.4);
+      border: 1px solid rgba(255,255,255,0.3);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 8px 20px rgba(0, 102, 217, 0.4); }
+      to { box-shadow: 0 8px 30px rgba(0, 102, 217, 0.6), 0 0 20px rgba(0, 212, 255, 0.3); }
+    }
+
+    /* Contact Row */
+    .contact-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 2rem;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(10px);
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .contact-item:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 25px rgba(0, 102, 217, 0.2);
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: white;
+      background: linear-gradient(135deg, #0066d9, #004fa3);
+    }
+
+    .contact-icon.whatsapp-icon {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+    }
+
+    .contact-number {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #11212e;
+    }
+
+    /* CTA Button */
+    .book-section {
+      margin: 2.5rem 0;
+      text-align: center;
+    }
+
+    .book-now {
+      display: inline-block;
+      padding: 1.2rem 4rem;
+      background: linear-gradient(135deg, #0066d9, #004fa3);
+      color: white;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.3);
+      box-shadow: 
+        0 10px 30px rgba(0, 102, 217, 0.4),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .book-now::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.6s;
+    }
+
+    .book-now:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 
+        0 15px 40px rgba(0, 102, 217, 0.5),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+
+    .book-now:hover::before {
+      left: 100%;
+    }
+
+    /* Website Link */
+    .website-link {
+      text-align: center;
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .website-link a {
+      color: #0066d9;
+      font-size: 1.3rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .website-link a:hover {
+      border-bottom-color: #0066d9;
+    }
+
+    /* Features Grid - Liquid Glass Cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .feature-card {
+      padding: 2rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 
+        0 20px 40px rgba(0, 60, 120, 0.15),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(0, 102, 217, 0.1), rgba(0, 212, 255, 0.1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #0066d9;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #003166;
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    .feature-desc {
+      font-size: 1rem;
+      color: #2a4055;
+      line-height: 1.6;
+    }
+
+    /* Calculator Section */
+    .calculator-section {
+      padding: 2.5rem;
+      margin: 3rem 0;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #0066d9;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .calc-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #003153;
+      margin-bottom: 2rem;
+    }
+
+    .calc-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .calc-label {
+      min-width: 150px;
+      font-weight: 600;
+      color: #11212e;
+      font-size: 1.1rem;
+    }
+
+    .calc-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 1rem 1.5rem;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(10px);
+      font-size: 1.1rem;
+      color: #11212e;
+      transition: all 0.3s;
+    }
+
+    .calc-input:focus {
+      outline: none;
+      border-color: #0066d9;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 0 4px rgba(0, 102, 217, 0.1);
+    }
+
+    .btn-mini {
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, #0066d9, #004fa3);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 8px 20px rgba(0, 102, 217, 0.3);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .btn-mini:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(0, 102, 217, 0.4);
+    }
+
+    .calc-result {
+      margin-top: 2rem;
+      padding: 1.5rem 2rem;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(15px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .result-text {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #003166;
+    }
+
+    .result-note {
+      color: #4a6b8a;
+      font-size: 1rem;
+    }
+
+    /* Steps Container */
+    .steps-container {
+      display: flex;
+      gap: 1.5rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .step-item {
+      flex: 1;
+      min-width: 200px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .step-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .step-number {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0066d9, #004fa3);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 0 auto 1rem;
+      border: 3px solid rgba(255,255,255,0.5);
+      box-shadow: 0 8px 20px rgba(0, 102, 217, 0.3);
+      position: relative;
+    }
+
+    .step-number::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 102, 217, 0.2);
+      animation: ripple 2s infinite;
+    }
+
+    @keyframes ripple {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+
+    .step-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #003166;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-desc {
+      color: #4a6b8a;
+      font-size: 0.95rem;
+    }
+
+    /* Testimonials - Enhanced Liquid Glass */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .testimonial-card {
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.2);
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 4rem;
+      color: rgba(0, 102, 217, 0.1);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-8px) rotate(1deg);
+      background: rgba(255, 255, 255, 0.35);
+      box-shadow: 
+        0 25px 50px rgba(0, 60, 120, 0.2),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .testimonial-text {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #1d364b;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      font-weight: 700;
+      color: #003166;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .author-location {
+      color: #0066d9;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: rgba(0, 102, 217, 0.1);
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      margin-left: auto;
+    }
+
+    /* Divider */
+    .feature-divider {
+      border: none;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(0, 102, 217, 0.3), transparent);
+      margin: 3rem 0;
+    }
+
+    /* Footer */
+    .footer-info {
+      margin-top: 3rem;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .office-location {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 600;
+      color: #003f7f;
+    }
+
+    .office-location i {
+      color: #0066d9;
+      font-size: 1.3rem;
+    }
+
+    .terms-link {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .terms-link a {
+      color: #0066d9;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .terms-link a:hover {
+      background: rgba(0, 102, 217, 0.1);
+    }
+
+    .terms-link span {
+      color: #8ba3be;
+    }
+
+    .bottom-note {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1.5rem;
+      font-size: 0.95rem;
+      color: #4a6b8a;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .bottom-note strong {
+      color: #0066d9;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body { padding: 1rem; }
+      .brand-card { padding: 1.5rem; border-radius: 24px; }
+      .logo-text h1 { font-size: 2rem; }
+      .promo-line { font-size: 1.6rem; }
+      .promo-line.instant { font-size: 1.4rem; }
+      .contact-number { font-size: 1.2rem; }
+      .book-now { font-size: 1.2rem; padding: 1rem 3rem; }
+      .step-item { min-width: 100%; }
+      .calc-row { flex-direction: column; align-items: stretch; }
+      .calc-label { min-width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="float-icons">
+    <a href="tel:+254101797321" class="float-icon phone" aria-label="Call us"><i class="fas fa-phone-alt"></i></a>
+    <a href="https://wa.me/254101797321" target="_blank" class="float-icon whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <div class="float-hint"><i class="fas fa-bolt" style="color: #ffe066;"></i> 24/7 support</div>
+
+  <div class="brand-card liquid-glass">
+    <div class="company-header">
+      <div class="logo-area liquid-glass">
+        <div class="logo-icon">
+          <i class="fas fa-building"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Capital One</h1>
+          <div class="sub">Real Estate & FinServe</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="promo-block liquid-glass">
+      <div class="promo-line">
+        100% HOME CONSTRUCTION
+        <span class="badge-72h"><i class="far fa-clock"></i> 72hr loan</span>
+      </div>
+      <div class="promo-line instant">INSTANT LOANS ON TITLE DEEDS</div>
+    </div>
+
+    <div class="contact-row">
+      <a href="tel:+254101797321" class="contact-item liquid-glass">
+        <span class="contact-icon"><i class="fas fa-phone-alt"></i></span>
+        <span class="contact-number">+254 101797321</span>
+      </a>
+      <a href="https://wa.me/254101797321" target="_blank" class="contact-item liquid-glass">
+        <span class="contact-icon whatsapp-icon"><i class="fab fa-whatsapp"></i></span>
+        <span class="contact-number">WhatsApp</span>
+      </a>
+    </div>
+
+    <div class="book-section">
+      <a href="#" class="book-now">BOOK NOW</a>
+    </div>
+
+    <div class="website-link liquid-glass">
+      <a href="#">www.reallygreatsite.com</a>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card liquid-glass">
+        <div class="feature-icon"><i class="fas fa-home"></i></div>
+        <div class="feature-title">100% construction</div>
+        <div class="feature-desc">Full funding from foundation to finish. No margin.</div>
+      </div>
+      <div class="feature-card liquid-glass">
+        <div class="feature-icon"><i class="fas fa-file-contract"></i></div>
+        <div class="feature-title">title deed loans</div>
+        <div class="feature-desc">Instant cash against title deed, up to 80% value.</div>
+      </div>
+      <div class="feature-card liquid-glass">
+        <div class="feature-icon"><i class="fas fa-gauge-high"></i></div>
+        <div class="feature-title">72hr approval</div>
+        <div class="feature-desc">From docs to disbursement in 3 days – guaranteed.</div>
+      </div>
+      <div class="feature-card liquid-glass">
+        <div class="feature-icon"><i class="fas fa-hand-hold-dollar"></i></div>
+        <div class="feature-title">flexible tenure</div>
+        <div class="feature-desc">6–72 months, prepay without penalty.</div>
+      </div>
+    </div>
+
+    <div class="calculator-section liquid-glass">
+      <div class="section-label"><i class="fas fa-calculator"></i> instant estimator</div>
+      <div class="calc-title">🔹 how much can you borrow?</div>
+      <div class="calc-row">
+        <span class="calc-label">Loan (KES)</span>
+        <input type="number" id="loanAmount" class="calc-input" placeholder="e.g. 1,800,000" value="2000000">
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Interest rate (%)</span>
+        <input type="number" id="interestRate" class="calc-input" placeholder="e.g. 13.0" value="13.0" step="0.1">
+      </div>
+      <div class="calc-row">
+        <span class="calc-label">Tenure (months)</span>
+        <input type="number" id="loanTenure" class="calc-input" placeholder="e.g. 48" value="48">
+      </div>
+      <button class="btn-mini" id="calcBtn"><i class="fas fa-arrow-right"></i> CALCULATE</button>
+
+      <div class="calc-result" id="calcResultBox">
+        <span class="result-text" id="monthlyPayment">KES 53,680</span>
+        <span class="result-note">estimated monthly installment</span>
+      </div>
+      <div style="font-size:0.9rem; color:#2f648b; margin-top: 1rem; text-align: center;">
+        ⚡ 72hr loan processing – T&amp;C apply
+      </div>
+    </div>
+
+    <hr class="feature-divider">
+    
+    <div style="margin: 0 0 1rem 0;">
+      <span class="section-label"><i class="fas fa-road"></i> from application to money</span>
+    </div>
+    
+    <div class="steps-container">
+      <div class="step-item liquid-glass">
+        <div class="step-number">1</div>
+        <div class="step-title">apply</div>
+        <div class="step-desc">Online form, 3 min</div>
+      </div>
+      <div class="step-item liquid-glass">
+        <div class="step-number">2</div>
+        <div class="step-title">verify</div>
+        <div class="step-desc">Title deed check</div>
+      </div>
+      <div class="step-item liquid-glass">
+        <div class="step-number">3</div>
+        <div class="step-title">approval</div>
+        <div class="step-desc">Within 24 hours</div>
+      </div>
+      <div class="step-item liquid-glass">
+        <div class="step-number">4</div>
+        <div class="step-title">funds</div>
+        <div class="step-desc">In 72hrs total</div>
+      </div>
+    </div>
+
+    <hr class="feature-divider">
+    
+    <div style="margin: 0 0 1.5rem 0;">
+      <span class="section-label"><i class="fas fa-star"></i> client stories</span>
+    </div>
+    
+    <div class="testimonials">
+      <div class="testimonial-card liquid-glass">
+        <div class="testimonial-text">"Applied Monday, got money Wednesday. Built my house in Nakuru."</div>
+        <div class="testimonial-author">
+          — Peter N.
+          <span class="author-location">Nakuru</span>
+        </div>
+      </div>
+      <div class="testimonial-card liquid-glass">
+        <div class="testimonial-text">"Used title deed, loan 2.4M. The 72hr promise is real."</div>
+        <div class="testimonial-author">
+          — Esther M.
+          <span class="author-location">Thika</span>
+        </div>
+      </div>
+      <div class="testimonial-card liquid-glass">
+        <div class="testimonial-text">"Their online calculator helped me plan. I recommend 100%."</div>
+        <div class="testimonial-author">
+          — David O.
+          <span class="author-location">Kisumu</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-info liquid-glass">
+      <div class="office-location">
+        <i class="fas fa-map-pin"></i>
+        <span>Our office: GTC, 14th Floor</span>
+      </div>
+      <div class="terms-link">
+        <a href="#" id="termsLink">Terms & Conditions</a>
+        <span>|</span>
+        <a href="#" id="privacyLink">Privacy</a>
+      </div>
+    </div>
+    
+    <div class="bottom-note liquid-glass">
+      <i class="far fa-clock" style="color:#0066d9;"></i> 
+      <strong>We only take 72 hours to process your loan</strong>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      function updateMonthly() {
+        const amount = parseFloat(document.getElementById('loanAmount').value) || 0;
+        const rate = parseFloat(document.getElementById('interestRate').value) || 0;
+        const months = parseFloat(document.getElementById('loanTenure').value) || 1;
+        
+        if (amount <= 0 || months <= 0) {
+          document.getElementById('monthlyPayment').innerText = 'KES 0';
+          return;
+        }
+        
+        const monthlyRate = rate / 100 / 12;
+        if (monthlyRate === 0) {
+          const simple = amount / months;
+          document.getElementById('monthlyPayment').innerText = 'KES ' + Math.round(simple).toLocaleString('en-KE');
+          return;
+        }
+        
+        const x = Math.pow(1 + monthlyRate, months);
+        const monthly = (amount * x * monthlyRate) / (x - 1);
+        const formatted = 'KES ' + Math.round(monthly).toLocaleString('en-KE');
+        document.getElementById('monthlyPayment').innerText = formatted;
+      }
+
+      document.getElementById('calcBtn').addEventListener('click', updateMonthly);
+      window.addEventListener('load', updateMonthly);
+      
+      // Auto-calculate on input change
+      document.querySelectorAll('.calc-input').forEach(input => {
+        input.addEventListener('input', updateMonthly);
+      });
+    })();
+
+    document.getElementById('termsLink')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Terms & Conditions (demo) — GTC 14th floor office');
+    });
+    
+    document.getElementById('privacyLink')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Privacy policy demo');
+    });
+  </script>
+</body>
+</html>
