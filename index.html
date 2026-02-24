@@ -184,8 +184,16 @@
 
     /* Header */
     .company-header {
-      text-align: center;
+      /* now uses flex layout via inner row */
       margin-bottom: 1.5rem;
+    }
+
+    .company-header .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
 
     .logo-area {
@@ -234,8 +242,9 @@
     /* Promo Block */
     .promo-block {
       text-align: center;
-      margin: 1.5rem 0;
-      padding: 1.5rem 1rem;
+      /* when used in header the surrounding flex will give spacing */
+      margin: 0.5rem 0;
+      padding: 1rem;
     }
 
     .promo-line {
@@ -280,6 +289,15 @@
       margin: 1.5rem 0;
     }
 
+    /* additional header contacts grouping */
+    .header-contacts .contact-item {
+      padding: 0.5rem;
+    }
+    .header-contacts .contact-icon {
+      width: 32px;
+      height: 32px;
+      font-size: 1rem;
+    }
     .contact-item {
       display: flex;
       align-items: center;
@@ -320,7 +338,9 @@
     .contact-icon.whatsapp-icon {
       background: linear-gradient(135deg, #25d366, #128c7e);
     }
-
+    .contact-icon.facebook-icon {
+      background: linear-gradient(135deg, #4267B2, #2d5aa5);
+    }
     .contact-number {
       font-size: 1.1rem;
       font-weight: 700;
@@ -755,35 +775,38 @@
 
     <article class="brand-card liquid-glass">
       <header class="company-header">
-        <div class="logo-area liquid-glass">
-          <div class="logo-icon" aria-hidden="true">
-            <i class="fas fa-building"></i>
+        <div class="header-row" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+          <div class="logo-area liquid-glass">
+            <div class="logo-icon" aria-hidden="true">
+              <i class="fas fa-building"></i>
+            </div>
+            <div class="logo-text">
+              <h1>Capital One</h1>
+              <p class="sub">Real Estate & FinServe</p>
+            </div>
           </div>
-          <div class="logo-text">
-            <h1>Capital One</h1>
-            <p class="sub">Real Estate & FinServe</p>
+
+          <section class="promo-block liquid-glass" aria-label="Promotional offer" style="flex:1; min-width:200px;">
+            <h2 class="promo-line">
+              100% HOME CONSTRUCTION
+              <span class="badge-72h"><i class="far fa-clock" aria-hidden="true"></i> 72hr loan</span>
+            </h2>
+            <p class="promo-line instant">INSTANT LOANS ON TITLE DEEDS</p>
+          </section>
+
+          <div class="contact-row header-contacts" aria-label="Contact & social" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <a href="tel:+254101797321" class="contact-item liquid-glass">
+              <span class="contact-icon" aria-hidden="true"><i class="fas fa-phone-alt"></i></span>
+            </a>
+            <a href="https://wa.me/254101797321" class="contact-item liquid-glass" target="_blank" rel="noopener noreferrer">
+              <span class="contact-icon whatsapp-icon" aria-hidden="true"><i class="fab fa-whatsapp"></i></span>
+            </a>
+            <a href="https://www.facebook.com/" class="contact-item liquid-glass" target="_blank" rel="noopener noreferrer">
+              <span class="contact-icon facebook-icon" aria-hidden="true"><i class="fab fa-facebook-f"></i></span>
+            </a>
           </div>
         </div>
       </header>
-
-      <section class="promo-block liquid-glass" aria-label="Promotional offer">
-        <h2 class="promo-line">
-          100% HOME CONSTRUCTION
-          <span class="badge-72h"><i class="far fa-clock" aria-hidden="true"></i> 72hr loan</span>
-        </h2>
-        <p class="promo-line instant">INSTANT LOANS ON TITLE DEEDS</p>
-      </section>
-
-      <section class="contact-row" aria-label="Contact information">
-        <a href="tel:+254101797321" class="contact-item liquid-glass">
-          <span class="contact-icon" aria-hidden="true"><i class="fas fa-phone-alt"></i></span>
-          <span class="contact-number">+254 101797321</span>
-        </a>
-        <a href="https://wa.me/254101797321" class="contact-item liquid-glass" target="_blank" rel="noopener noreferrer">
-          <span class="contact-icon whatsapp-icon" aria-hidden="true"><i class="fab fa-whatsapp"></i></span>
-          <span class="contact-number">WhatsApp</span>
-        </a>
-      </section>
 
       <section class="book-section">
         <a href="#contact-form" class="book-now" role="button">Book Now</a>
